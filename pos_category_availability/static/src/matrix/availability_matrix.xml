@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pos_category_availability.Matrix">
+        <div class="o_action o_pca_matrix h-100 overflow-auto p-3">
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                <h2 class="mb-0 me-auto">Disponibilité des catégories</h2>
+                <input type="search" class="form-control o_pca_search"
+                       placeholder="Rechercher une catégorie…"
+                       t-att-value="state.search" t-on-input="onSearchInput"/>
+                <span t-if="state.busy" class="text-muted">
+                    <i class="fa fa-spinner fa-spin me-1"/>Enregistrement…
+                </span>
+            </div>
+
+            <div t-if="state.loading" class="text-muted">Chargement…</div>
+            <div t-elif="!state.configs.length" class="alert alert-info">
+                Aucun point de vente n'est configuré.
+            </div>
+            <div t-elif="!state.categories.length" class="alert alert-info">
+                Aucune catégorie POS n'existe encore.
+            </div>
+
+            <table t-else="" class="table table-sm table-hover align-middle o_pca_table"
+                   t-att-class="{ 'o_pca_busy': state.busy }">
+                <thead>
+                    <tr>
+                        <th class="o_pca_categ_col">Catégorie</th>
+                        <th class="text-center o_pca_row_toggle" title="Tous les points de vente">Tous</th>
+                        <th t-foreach="state.configs" t-as="config" t-key="config.id"
+                            class="text-center o_pca_config_col">
+                            <div class="fw-bold" t-esc="config.name"/>
+                            <div class="small text-muted">
+                                <t t-if="config.restricted">
+                                    <t t-esc="countFor(config.id)"/> catégorie(s)
+                                </t>
+                                <t t-else="">Tout est affiché</t>
+                            </div>
+                            <div t-if="config.open_session" class="badge text-bg-warning mt-1"
+                                 title="Une session est ouverte : les changements s'appliqueront au prochain rechargement de la caisse (F5).">
+                                Session ouverte
+                            </div>
+                            <div class="mt-1 d-flex justify-content-center gap-1">
+                                <button class="btn btn-sm btn-light" title="Tout cocher"
+                                        t-att-disabled="state.busy"
+                                        t-on-click="() => this.checkColumn(config.id)">
+                                    <i class="fa fa-check-square-o"/>
+                                </button>
+                                <button t-if="config.restricted" class="btn btn-sm btn-light"
+                                        title="Supprimer la restriction : le POS affiche tout"
+                                        t-att-disabled="state.busy"
+                                        t-on-click="() => this.resetColumn(config.id)">
+                                    <i class="fa fa-undo"/>
+                                </button>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="visibleCategories" t-as="categ" t-key="categ.id">
+                        <td t-att-style="indentStyle(categ)"
+                            t-att-class="{ 'fw-bold': categ.depth === 0 }">
+                            <i t-if="categ.depth" class="fa fa-level-up fa-rotate-90 text-muted me-1"/>
+                            <t t-esc="categ.name"/>
+                        </td>
+                        <td class="text-center">
+                            <input type="checkbox" class="form-check-input"
+                                   t-att-checked="isRowFull(categ.id)"
+                                   t-att-disabled="state.busy"
+                                   t-on-click.prevent="() => this.toggleRow(categ.id)"/>
+                        </td>
+                        <td t-foreach="state.configs" t-as="config" t-key="config.id"
+                            class="text-center o_pca_cell"
+                            t-att-class="{ 'o_pca_unrestricted': !config.restricted }"
+                            t-on-click="() => this.toggleCell(config.id, categ.id)">
+                            <input type="checkbox" class="form-check-input pe-none"
+                                   t-att-checked="isChecked(config.id, categ.id)"
+                                   t-att-disabled="state.busy"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="text-muted small mt-3">
+                Cocher une catégorie coche aussi ses parents et ses sous-catégories ;
+                la décocher retire aussi ses sous-catégories. Les changements sont
+                enregistrés immédiatement. Une caisse déjà ouverte doit être rechargée (F5).
+            </p>
+        </div>
+    </t>
+</templates>

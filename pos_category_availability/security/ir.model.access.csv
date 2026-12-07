@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pos_category_availability_categ,pos.category disponibilite,point_of_sale.model_pos_category,group_pos_category_availability,1,1,0,0
+access_pos_category_availability_config,pos.config disponibilite,point_of_sale.model_pos_config,group_pos_category_availability,1,0,0,0

@@ -1,0 +1,32 @@
+.o_pca_matrix {
+    .o_pca_search {
+        max-width: 20rem;
+    }
+    .o_pca_table {
+        width: auto;
+        min-width: 50%;
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background-color: var(--body-bg, #fff);
+            vertical-align: bottom;
+        }
+        .o_pca_categ_col {
+            min-width: 16rem;
+        }
+        .o_pca_config_col {
+            min-width: 9rem;
+        }
+        .o_pca_cell {
+            cursor: pointer;
+        }
+        // POS non restreint : toutes les cases sont cochées mais en grisé
+        .o_pca_unrestricted .form-check-input:checked {
+            opacity: 0.45;
+        }
+        &.o_pca_busy {
+            opacity: 0.7;
+        }
+    }
+}

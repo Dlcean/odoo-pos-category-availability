@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Groupe dédié : permet à un responsable de salle de régler chaque
+        matin la disponibilité des catégories SANS être administrateur POS
+        (il ne peut pas toucher aux moyens de paiement, tarifs, etc.).
+        Il hérite du groupe « Utilisateur POS » (accès à l'application).
+    -->
+    <record id="group_pos_category_availability" model="res.groups">
+        <field name="name">POS : gérer la disponibilité des catégories</field>
+        <field name="implied_ids" eval="[(4, ref('point_of_sale.group_pos_user'))]"/>
+    </record>
+
+    <!-- Les administrateurs POS reçoivent automatiquement ce droit. -->
+    <record id="point_of_sale.group_pos_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_pos_category_availability'))]"/>
+    </record>
+</odoo>

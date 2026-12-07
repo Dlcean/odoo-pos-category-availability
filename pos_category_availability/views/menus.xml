@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Point de Vente > Produits : menu visible des utilisateurs POS,
+         contrairement à « Configuration » réservé aux administrateurs. -->
+    <menuitem id="menu_pos_category_availability_matrix"
+              name="Disponibilité des catégories"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="action_pos_category_availability_matrix"
+              groups="group_pos_category_availability"
+              sequence="50"/>
+
+    <menuitem id="menu_pos_category_availability_list"
+              name="Disponibilité des catégories (liste)"
+              parent="point_of_sale.pos_config_menu_catalog"
+              action="action_pos_category_availability_list"
+              groups="group_pos_category_availability"
+              sequence="51"/>
+</odoo>

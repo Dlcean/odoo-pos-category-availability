@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================
+         1) Vue liste éditable (alternative à la matrice)
+         Une ligne par catégorie, une colonne avec les POS en étiquettes.
+         Sélection de plusieurs lignes = modification en masse.
+         ============================================================ -->
+    <record id="pos_category_availability_list_view" model="ir.ui.view">
+        <field name="name">pos.category.availability.list</field>
+        <field name="model">pos.category</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Disponibilité des catégories" editable="bottom"
+                  create="0" delete="0" multi_edit="1">
+                <field name="display_name" string="Catégorie" readonly="1"/>
+                <field name="available_in_pos_ids" widget="many2many_tags"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pos_category_availability_search_view" model="ir.ui.view">
+        <field name="name">pos.category.availability.search</field>
+        <field name="model">pos.category</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Disponibilité des catégories">
+                <field name="name"/>
+                <field name="available_in_pos_ids" string="Disponible dans"/>
+                <field name="parent_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pos_category_availability_list" model="ir.actions.act_window">
+        <field name="name">Disponibilité des catégories (liste)</field>
+        <field name="res_model">pos.category</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="pos_category_availability_list_view"/>
+        <field name="search_view_id" ref="pos_category_availability_search_view"/>
+    </record>
+
+    <!-- ============================================================
+         2) Matrice catégories x points de vente (action client OWL)
+         ============================================================ -->
+    <record id="action_pos_category_availability_matrix" model="ir.actions.client">
+        <field name="name">Disponibilité des catégories</field>
+        <field name="tag">pos_category_availability_matrix</field>
+    </record>
+
+    <!-- ============================================================
+         3) Champ visible aussi sur la fiche catégorie POS
+         ============================================================ -->
+    <record id="pos_category_form_view_inherit_availability" model="ir.ui.view">
+        <field name="name">pos.category.form.availability</field>
+        <field name="model">pos.category</field>
+        <field name="inherit_id" ref="point_of_sale.product_pos_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="available_in_pos_ids" widget="many2many_checkboxes"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
